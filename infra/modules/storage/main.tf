@@ -100,6 +100,22 @@ resource "aws_s3_bucket_cors_configuration" "raw" {
   }
 }
 
+# Versioning on the buckets that hold user data: originals, HLS output and AES keys. A video
+# deleted by mistake, or by a bug in the API, stays recoverable for var.noncurrent_version_days;
+# the lifecycle rules below then remove the old versions so storage does not grow without end.
+# The work bucket holds only temporary files and is not versioned.
+locals {
+  versioned = toset(["raw", "processed", "keys"])
+}
+
+resource "aws_s3_bucket_versioning" "this" {
+  for_each = local.versioned
+  bucket   = aws_s3_bucket.this[each.key].id
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
 # Originals are kept (as YouTube keeps them) for re-encoding, but rarely read after
 # processing, so they move to Standard-IA after a month. Sources of deleted videos and
 # abandoned drafts are removed by the API and the reconciler, not by age.
@@ -135,6 +151,40 @@ resource "aws_s3_bucket_lifecycle_configuration" "raw" {
       days = 1
     }
   }
+  rule {
+    id     = "expire-old-versions"
+    status = "Enabled"
+    filter {}
+    noncurrent_version_expiration {
+      noncurrent_days = var.noncurrent_version_days
+    }
+    expiration {
+      expired_object_delete_marker = true
+    }
+  }
+  depends_on = [aws_s3_bucket_versioning.this]
+}
+
+# The processed and keys buckets keep only the recovery window: old versions expire, and delete
+# markers left with no version behind them are cleaned up.
+resource "aws_s3_bucket_lifecycle_configuration" "versions" {
+  for_each = toset(["processed", "keys"])
+  bucket   = aws_s3_bucket.this[each.key].id
+  rule {
+    id     = "expire-old-versions"
+    status = "Enabled"
+    filter {}
+    noncurrent_version_expiration {
+      noncurrent_days = var.noncurrent_version_days
+    }
+    expiration {
+      expired_object_delete_marker = true
+    }
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 1
+    }
+  }
+  depends_on = [aws_s3_bucket_versioning.this]
 }
 
 resource "aws_s3_bucket_lifecycle_configuration" "work" {

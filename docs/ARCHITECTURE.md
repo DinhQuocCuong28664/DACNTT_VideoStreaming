@@ -523,6 +523,12 @@ Key-value data in DynamoDB on-demand tables (ADR-17):
 | heartbeats | `videoId#hour` | watchSeconds, retention buckets | 7 days after roll-up |
 | notifications | user, `createdAt#id` | type, video, read | 90 days |
 
+Backups (2026-11-29): `watchProgress` and `notifications` have point-in-time recovery (35 days);
+the other tables expire their own entries and are not backed up. The raw, processed and keys
+buckets are versioned, and a lifecycle rule removes noncurrent versions and orphaned delete markers
+after 30 days (`noncurrent_version_days`); the work bucket is not versioned. The MongoDB Atlas
+free cluster has no snapshots, so documents have no backup until the cluster moves to a paid tier.
+
 ## 8. API contract (outline)
 
 Base path `/v1`. JSON, errors as `{ "error": { "code": "...", "message": "..." } }`, cursor

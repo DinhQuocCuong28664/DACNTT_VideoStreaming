@@ -128,6 +128,9 @@ module "ingest" {
 module "kv" {
   source = "../../modules/kv"
   name   = local.name
+
+  # Same as prod, so a release is tested against the same table settings.
+  point_in_time_recovery = true
 }
 
 module "batch" {

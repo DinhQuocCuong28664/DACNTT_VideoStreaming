@@ -130,6 +130,9 @@ module "ingest" {
 module "kv" {
   source = "../../modules/kv"
   name   = local.name
+
+  # Continuous backups of watch history and notifications (35-day restore window).
+  point_in_time_recovery = true
 }
 
 # Ceilings, not reservations: nothing runs while the queues are empty. Fargate quota in account B
