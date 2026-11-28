@@ -31,3 +31,9 @@ variable "work_retention_days" {
   type        = number
   default     = 7
 }
+
+variable "noncurrent_version_days" {
+  description = "Days an overwritten or deleted object stays recoverable in the versioned buckets"
+  type        = number
+  default     = 30
+}
