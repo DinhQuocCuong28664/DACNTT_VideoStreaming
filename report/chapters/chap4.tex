@@ -517,6 +517,12 @@ which Unicode folding leaves alone, so that a query typed without Vietnamese mar
 video. Queries tolerate one or two typing errors and filter on visibility, status and moderation
 inside the index, so private, unready or removed videos never appear in results.
 
+Backups follow the life of the data. The two DynamoDB tables of user data, \name{watchProgress}
+and \name{notifications}, have point-in-time recovery for 35 days; the other three expire their own
+entries. The raw, processed and keys buckets are versioned, so an object deleted or overwritten by
+mistake keeps its previous version for 30 days before a lifecycle rule removes it. The free Atlas
+cluster takes no snapshots, so the MongoDB documents have no backup (Section~\ref{sec:limitations}).
+
 The eight collections of moderation and operation, three of them append-only logs, are shown in
 Figure~\ref{fig:moderation-erd} of Appendix~\ref{app:extras}.
 
@@ -699,7 +705,7 @@ the client retries. Chapter~\ref{chap:evaluation} measures the effect.
 On the compute side, the ceilings are those of Batch and Fargate: 24 vCPUs of Spot and 24 of
 On-Demand in production, set by Terraform below the account quota of 64 of each kind so that staging
 can run beside production. The queue priorities keep short videos ahead of chunks: the scheduler starts a
-waiting job of \name{main} or \name{priority} before any waiting chunk, so a new upload waits at most for one running
-chunk to end, a few minutes, and is never queued behind all the chunks of a long video. On the delivery side, the CDN
-caches segments for every viewer, because the signed policy is not part of the cache key, so the
-number of viewers adds load at the edge rather than at the origin.
+waiting job of \name{main} or \name{priority} before any waiting chunk, so a new upload waits at
+most for one running chunk, never for all the chunks of a long video. The CDN caches segments for
+all viewers, since the signed policy is not part of the cache key, so more viewers load the edge
+rather than the origin.

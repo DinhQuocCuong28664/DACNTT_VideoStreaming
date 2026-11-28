@@ -95,7 +95,9 @@ creators.
 Cloudflare Worker, the secrets and the seed data are still applied by hand, and the deployment roles
 are broad within the account. The whole platform also runs in a single AWS region. CloudFront serves the
 web application from the edge, but an outage of that region stops uploads, processing and playback
-alike, because every playback grant and key comes from the API in that region.
+alike, because every playback grant and key comes from the API in that region. Files and the
+DynamoDB tables of user data can be restored, for 30 and 35 days, but the free MongoDB cluster takes
+no snapshots, so a document that is deleted or damaged by mistake cannot be recovered.
 
 \section{Future Work}
 \label{sec:future-work}
@@ -111,7 +113,8 @@ Source Extensions, with playlists in which every address carries its own signatu
 player of the browser can follow.
 
 The rest concerns operation. A client-side queue for uploads would let a refused upload wait
-instead of failing, and a paid database tier would remove the limit of 100 operations per second.
+instead of failing, and a paid database tier would remove the limit of 100 operations per second
+and add the daily snapshots that the free tier lacks.
 Real payments need a Stripe account in live mode, while the code stays the same; the priority queues
 should be measured on production, and the length limits tuned from what real creators upload. After a
 few hundred decisions, the thresholds of the screening can be calibrated from the reason codes and the
