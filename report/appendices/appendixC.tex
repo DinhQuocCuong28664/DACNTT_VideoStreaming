@@ -34,7 +34,7 @@ E2E_BASE_URL=<web origin> E2E_API_URL=<api origin> E2E_ACCOUNTS=<file> \
   npx playwright test -c e2e/playwright.config.ts
 \end{lstlisting}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Unit tests by workspace, 380 tests in 41 files}
 \label{tab:test-coverage}
@@ -72,11 +72,11 @@ and origin secret are set, and \texttt{scripts/deploy-web.sh prod} uploads the w
 refreshes its distribution. The deployment is checked by playing a video through the CDN host and by
 running the end-to-end suite against the production origins.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Terraform modules and their responsibilities}
 \label{tab:terraform-modules}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}X}
 \toprule
 \textbf{MODULE} & \textbf{RESPONSIBILITY} \\
@@ -96,11 +96,11 @@ running the end-to-end suite against the production origins.
 \end{tabularx}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{The production environment}
 \label{tab:deployed-environment}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.3\textwidth}}
 \toprule
 \textbf{PART} & \textbf{SERVICE} & \textbf{SETTING} \\

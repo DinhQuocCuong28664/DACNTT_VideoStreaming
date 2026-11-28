@@ -13,11 +13,11 @@ Moderation combines automatic screening, which acts on every video before it is 
 human decisions that correct it and are recorded so that its errors can be measured.
 Figure~\ref{fig:moderation-sequence} shows the whole flow.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.95\textwidth]{images/19-moderation-sequence.png}
-\caption{\textit{Moderation: automatic screening, a viewer's report, an operator's decision and the
-owner's appeal}}
+\caption{Moderation: automatic screening, a viewer's report, an operator's decision and the
+owner's appeal}
 \label{fig:moderation-sequence}
 \end{figure}
 
@@ -58,11 +58,11 @@ Table~\ref{tab:outcome-classes} shows. An operator cannot change a decision take
 administrator. The owner of a removed or held video can appeal while no other appeal on it is open,
 and an upheld appeal approves the video with the reason ``appeal upheld''.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Outcome classes of a human decision against the machine verdict}
 \label{tab:outcome-classes}
-\small
+\footnotesize
 \begin{tabular}{l l l}
 \toprule
 \textbf{MACHINE VERDICT} & \textbf{HUMAN DECISION} & \textbf{OUTCOME} \\
@@ -116,11 +116,11 @@ about a limit. Accounts created before the plans existed, on 13~November~2026, k
 on the free plan, so that nobody lost a right they already had; the processing priority is new and
 is not part of what they keep.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Platform plans and their limits}
 \label{tab:plans}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r}
 \toprule
 \textbf{LIMIT} & \textbf{FREE} & \textbf{PLUS} & \textbf{PRO} & \textbf{MAX} \\
@@ -197,19 +197,19 @@ administrator sets in the staff console; when it is off, no job starts and nothi
 Figure~\ref{fig:verification-sequence} shows how the owner of an account is verified, and
 Table~\ref{tab:permissions} lists the permissions of each staff role.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.92\textwidth]{images/18-verification-sequence.png}
-\caption{\textit{Verifying the owner of an account: by the e-mailed link, or by Google sign-in with
-the same address}}
+\caption{Verifying the owner of an account: by the e-mailed link, or by Google sign-in with
+the same address}
 \label{fig:verification-sequence}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Permissions of the staff roles}
 \label{tab:permissions}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.25\textwidth}}
 \toprule
 \textbf{PERMISSION} & \textbf{ALLOWS} & \textbf{ROLES} \\
@@ -236,6 +236,6 @@ them. The switches themselves are one document, \name{settings/system}.
 \begin{sidewaysfigure}
 \centering
 \includegraphics[width=\textheight]{images/09-moderation-erd.png}
-\caption{\textit{Collections of moderation and operation}}
+\caption{Collections of moderation and operation}
 \label{fig:moderation-erd}
 \end{sidewaysfigure}

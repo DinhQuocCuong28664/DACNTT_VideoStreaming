@@ -22,10 +22,10 @@ menu lists \emph{Auto}, which leaves the choice to the loop of Section~\ref{sec:
 below it the rungs that the source produced, from 1080p down; 144p, the last of the six, is
 further down the list.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{images/ui-watch.png}
-\caption{\textit{Watch page with the quality menu of the player open}}
+\screenshot{\textwidth}{images/ui-watch.png}
+\caption{Watch page with the quality menu of the player open}
 \label{fig:ui-watch}
 \end{figure}
 
@@ -42,11 +42,11 @@ of production. Table~\ref{tab:measurements} lists the measurements. The raw valu
 Appendix~\ref{app:measurement-tables}, with a map from each table and figure of this chapter to its
 result file.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{Measurements, their tools and their samples}
 \label{tab:measurements}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.27\textwidth}}
 \toprule
 \textbf{MEASUREMENT} & \textbf{TOOL AND METHOD} & \textbf{SAMPLE} \\
@@ -88,10 +88,10 @@ also the slowest of them (Appendix~\ref{app:measurement-tables}). Once
 the files are cached at the edge, the three CDN requests together take under 50~ms, and the two
 calls to the API, the grant and the key, make up more than four fifths of the time.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{images/27-chart-ttff-steps.png}
-\caption{\textit{Requests before the first frame of a 720p rendition, by step}}
+\caption{Requests before the first frame of a 720p rendition, by step}
 \label{fig:ttff-steps}
 \end{figure}
 
@@ -103,11 +103,11 @@ all six rungs, for 60~seconds under three network profiles. The start-up delay i
 loading the page to the first frame, so it includes loading the web application as well as the five
 requests above. No run stalled in any profile.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Playback of the watch page under three network profiles, five runs each}
 \label{tab:qoe-playback}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}X c c c}
 \toprule
 \textbf{PROFILE} & \textbf{LINK} & \textbf{START-UP, MEDIAN} & \textbf{WORST} & \textbf{STALLS} \\
@@ -163,11 +163,11 @@ second. The two shorter files take the single path, and the two longer ones the 
 sizes in MB and GB are the decimal names of the test files; limits and memory are given in binary
 units (MiB, GiB) throughout, and AWS bills memory by the GB-hour, which is a GiB-hour.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{images/28-chart-transcode-size.png}
-\caption{\textit{Time from the end of the upload to READY, by file size; the bar is the median run of
-three and the line below it the range}}
+\caption{Time from the end of the upload to READY, by file size; the bar is the median run of
+three and the line below it the range}
 \label{fig:transcode-size}
 \end{figure}
 
@@ -213,10 +213,10 @@ lane, to check that one run is representative. These two runs were ready after 3
 7.8 to 10.8~minutes on its single vCPU, while the chunk array took 26.5 to 28.3~minutes in every run.
 The work stayed between 4.54 and 4.67~vCPU-seconds per second of source.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{images/29-chart-four-hour.png}
-\caption{\textit{Timeline of a four-hour video on the chunked path, the median run of three}}
+\caption{Timeline of a four-hour video on the chunked path, the median run of three}
 \label{fig:four-hour}
 \end{figure}
 
@@ -284,11 +284,11 @@ history shows all three ready. The measurement tool stopped following them at th
 figure and the times below cover the other 89. Screening was on during this run, and Rekognition
 answered all 736 frames of the 92 videos, retrying the 68 calls it throttled.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{images/30-chart-burst.png}
-\caption{\textit{One hundred simultaneous uploads: time to READY of each video, split into waiting
-and processing}}
+\caption{One hundred simultaneous uploads: time to READY of each video, split into waiting
+and processing}
 \label{fig:burst}
 \end{figure}
 
@@ -358,11 +358,11 @@ eight vCPUs and 16~GiB, at 0.392~USD an hour for 730 hours. Screening sends one 
 seconds to Rekognition, 60 frames for a five-minute video, at 0.0013~USD a frame~\cite{awsrekognitionpricing}.
 Table~\ref{tab:cost-comparison} gives the result.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Monthly cost of processing 300 five-minute videos, list prices in Singapore}
 \label{tab:cost-comparison}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r}
 \toprule
 \textbf{ITEM} & \textbf{FARGATE, PER USE} & \textbf{EC2, ALWAYS ON} \\
@@ -409,15 +409,19 @@ Table~\ref{tab:nfr-evidence} sets each non-functional requirement of
 Table~\ref{tab:nonfunctional-requirements} against the evidence of this chapter and of
 Chapter~\ref{chap:implementation}.
 
-\begin{table}[H]
-\centering
-\caption{Non-functional requirements and their evidence}
-\label{tab:nfr-evidence}
-\footnotesize
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.14\textwidth}}
+{\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}p{0.58\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth}}
+\caption{Non-functional requirements and their evidence}\label{tab:nfr-evidence}\\
 \toprule
 \textbf{NFR} & \textbf{EVIDENCE} & \textbf{RESULT} \\
 \midrule
+\endfirsthead
+\toprule
+\textbf{NFR} & \textbf{EVIDENCE} & \textbf{RESULT} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
 NFR-01 Playback start & Once cached, the requests before the first frame take 435~ms at the 95th percentile (Figure~\ref{fig:ttff-steps}). Unthrottled, playback started after 2.27~s at the median, with no stall; two of the five runs took longer than 3~s, 3.10 and 3.23~s (Table~\ref{tab:raw-qoe}) & Met at the median (2.27~s); two runs of five above 3~s \\
 NFR-02 Processing time & A 10-minute video was ready in 147 to 149~s (Table~\ref{tab:transcode-results}); a four-hour video in 38.3~minutes, the median of three runs from 37.0 to 38.9~minutes (Figure~\ref{fig:four-hour}) & Met \\
 NFR-03 Burst load & Of 100 simultaneous uploads, 92 reached \status{ready}, including 3 whose completion call was refused; the 8 refused at creation received 429 (Section~\ref{sec:burst-evaluation}) & Met \\
@@ -429,6 +433,5 @@ NFR-08 Reliability & Retries and the 24-hour limit are part of the workflow (Sec
 NFR-09 Reproducibility & Staging and production are built by the same Terraform modules (Section~\ref{sec:iac}); only the values of secrets are written outside the code & Met \\
 NFR-10 Maintainability & The security jobs are required checks of the main branch (Section~\ref{sec:cicd}) & Met \\
 NFR-11 Bounded paid services & Caption minutes are reserved by one conditional update and refunded on failure, covered by thirteen unit tests (Section~\ref{sec:testing}); the cap bounds Transcribe at 0.48~USD per creator and month at most (Section~\ref{sec:cost-analysis}); payments run in Stripe test mode & Met in tests; not yet exercised by real users \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\end{longtable}
+}

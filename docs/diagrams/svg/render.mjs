@@ -178,6 +178,13 @@ export function card(spec) {
 
   const cx = x + w / 2;
   let cursor = y + 12;  // đường cơ sở cho phần sẽ vẽ tiếp
+  if (spec.middle && title) {
+    // Opt-in: centre the title and sub lines vertically when the card is taller than its text.
+    const nTitle = Array.isArray(title) ? title.length : 1;
+    const contentH = (iconName ? iconSize + 20 : 26) + nTitle * 20 + 3
+      + (sub ? (sub.length - 1) * TYPE.cardSubLH + 6 : -14);
+    cursor = Math.max(y + 12, y + (h - contentH) / 2);
+  }
 
   if (iconName && !title) {
     // Không có dòng tiêu đề thì cũng không còn cái neo quen thuộc để căn theo,

@@ -8,7 +8,7 @@ the tables below, so a number in a chart and the same number here come from one 
 Table~\ref{tab:provenance} maps each table and figure of Chapter~\ref{chap:evaluation} to its result
 file, its script and its table in this appendix.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Sources of the tables and figures of Chapter~\ref{chap:evaluation}}
 \label{tab:provenance}
@@ -75,11 +75,11 @@ patterns.
 
 \input{generated/tab-v2-bitrate}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Declared and delivered bit rate of a production recording, in kbit/s (47 segments per rung)}
 \label{tab:bitrate-check}
-\small
+\footnotesize
 \begin{tabular}{l l r r r r}
 \toprule
  & & \multicolumn{2}{c}{\textbf{PEAK}} & \multicolumn{2}{c}{\textbf{AVERAGE}} \\
@@ -114,18 +114,18 @@ Batch API, not of the file, and the second shows the defect that the release 9f4
 
 \input{generated/tab-v2-fault}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{images/24-chart-ladder.png}
-\caption{\textit{Cap of each rung against the measured average bit rate of two production videos}}
+\caption{Cap of each rung against the measured average bit rate of two production videos}
 \label{fig:ladder}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Transcoding time by file size, three runs each}
 \label{tab:transcode-results}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.12\textwidth} >{\raggedleft\arraybackslash}p{0.13\textwidth} >{\raggedleft\arraybackslash}p{0.13\textwidth} >{\raggedleft\arraybackslash}p{0.16\textwidth}}
 \toprule
 \textbf{SOURCE} & \textbf{PATH} & \textbf{TO READY, MEDIAN} & \textbf{RANGE} & \textbf{vCPU-s PER SECOND OF SOURCE} \\
@@ -159,11 +159,11 @@ done when the last one ended, all in seconds from the first job of the run.
 
 \input{generated/tab-v2-priority}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Latency of read requests through the Worker, in milliseconds}
 \label{tab:api-load}
-\small
+\footnotesize
 \begin{tabular}{l r r r r}
 \toprule
 \textbf{PHASE} & \textbf{REQUESTS} & \textbf{ANSWERED 200} & \textbf{MEDIAN} & \textbf{95TH PERCENTILE} \\
