@@ -14,7 +14,7 @@ and tells the creator that processing starts when the transfer ends. The file is
 Amazon S3 with a presigned request, so the page shows the speed and the remaining time of that
 transfer, not of a copy through the API.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \screenshot{\textwidth}{images/ui-upload.png}
 \caption{Upload page}
@@ -26,7 +26,7 @@ Figure~\ref{fig:ui-search} shows a search typed without Vietnamese diacritics. T
 sides (Section~\ref{sec:database-design}). Results list the thumbnail, the title, the channel and
 the view count; a viewer who is signed in can also hide a result with \emph{not interested}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \screenshot{\textwidth}{images/ui-search.png}
 \caption{Search results for a query typed without diacritics}
@@ -38,7 +38,7 @@ its videos. The tabs below the banner separate the videos from the description o
 the subscribe button changes the subscriber count, which the API recounts from the subscriptions
 rather than adding one.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \screenshot{\textwidth}{images/ui-channel.png}
 \caption{Channel page}
@@ -55,7 +55,7 @@ Figure~\ref{fig:ui-console} shows the accuracy tab. Every rate is shown with the
 behind it, and the console says that there is not enough data rather than print a rate computed from
 no decision at all.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \screenshot{\textwidth}{images/ui-console-accuracy.png}
 \caption{Accuracy tab of the staff console}
@@ -66,7 +66,7 @@ Figure~\ref{fig:ui-review} shows the review queue. A video enters it when screen
 viewers report it; its image stays blurred until the reviewer asks to see it, and the open reports
 can be expanded before the video is kept or removed.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \screenshot{\textwidth}{images/ui-admin-review.png}
 \caption{Review queue of the staff console with videos reported by viewers}
@@ -76,7 +76,7 @@ can be expanded before the video is kept or removed.
 Figure~\ref{fig:ui-comments} lists the reported comments, most reported first. Keeping a comment
 closes its reports; removing it deletes it together with its replies.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \screenshot{\textwidth}{images/ui-admin-comments.png}
 \caption{Reported comments in the staff console}
@@ -86,7 +86,7 @@ closes its reports; removing it deletes it together with its replies.
 An appeal against a removal appears in the tab of Figure~\ref{fig:ui-appeals} with the creator's
 message, a field for the reply and the choice between restoring the video and keeping it removed.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \screenshot{\textwidth}{images/ui-admin-appeals.png}
 \caption{Open appeal of a creator against a removal}
@@ -97,7 +97,7 @@ Figure~\ref{fig:ui-audit} shows the spot check, a random sample of videos that s
 each marked pass or fail. The share that fails is the estimate of missed violations shown in
 Figure~\ref{fig:ui-console}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \screenshot{\textwidth}{images/ui-admin-audit.png}
 \caption{Spot check of videos approved by screening}
@@ -108,7 +108,7 @@ Every decision joins the log of Figure~\ref{fig:ui-events} with the person, the 
 outcome measured against the verdict of the machine. A second view of the same tab lists the changes
 of role.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \screenshot{\textwidth}{images/ui-admin-events.png}
 \caption{Decision log of the staff console}
@@ -123,7 +123,7 @@ chosen window, here 30 days, and every account counts, the sample channels and t
 included. Below the tiles, one bar chart per day shows sign-ups, uploads and views, and the same
 numbers are available as a table.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \screenshot{0.8\textwidth}{images/ui-admin-overview.png}
 \caption{Overview tab of the staff console, for administrators}
@@ -137,7 +137,7 @@ its value was set in the console or comes from the default of the infrastructure
 for confirmation and joins the history below the cards, so the table at the bottom of the figure
 shows who turned each service on or off and when.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \screenshot{\textwidth}{images/ui-admin-settings.png}
 \caption{Settings tab of the staff console with the switches of screening and automatic captions}
