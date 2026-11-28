@@ -13,12 +13,10 @@ this project: channels, subscriptions, comments, playlists, paid memberships and
 with analytics are all features its users expect. Its documentation asks creators to upload an MP4
 file with H.264 video and Advanced Audio Coding (AAC) audio, about 8~Mbit/s for 1080p at 30 frames per
 second~\cite{youtubeencoding}, which shows that the platform treats the upload as a high-quality
-master and produces its own delivery formats from it. Vimeo, developed by Vimeo, Inc., targets
-creators and businesses rather than a mass audience. It accepts H.264, H.265 or ProRes and
+master and produces its own delivery formats from it. Vimeo targets creators and businesses; it accepts H.264, H.265 or ProRes and
 recommends encoding the upload at a constant rate factor (CRF) of 18 or below~\cite{vimeocompression},
-again a quality-targeted master from which the platform builds its own renditions. Neither
-platform documents its internal pipeline, and neither can be self-hosted, so they serve here as the
-reference for features and user expectations rather than for architecture.
+again a quality-targeted master. Neither platform documents its pipeline, so both serve here as the
+reference for features rather than for architecture.
 
 Netflix offers the most thoroughly documented pipeline. Its video processing was rebuilt as
 independent services, for inspection, encoding and quality measurement, on a platform called
@@ -34,18 +32,17 @@ entirely from managed services~\cite{awsvod}. An upload to Amazon S3 starts an A
 workflow, AWS Elemental MediaConvert produces the renditions, and Amazon CloudFront delivers them.
 The architecture of this project follows the same overall shape, a workflow engine that owns each
 video, but replaces MediaConvert with FFmpeg in containers on AWS Batch and Fargate. This
-substitution is the central trade-off of the project. MediaConvert needs almost no operational
-effort but is billed per minute of output and fixes what the encoder can do, whereas a
-self-packaged container is cheaper per unit of work and fully controllable, at the price of
-maintaining the image and handling failures in the team's own code.
+substitution is the central trade-off of the project: MediaConvert needs almost no operational
+effort but is billed per minute of output, whereas a self-packaged container is cheaper and fully
+controllable, at the price of maintaining the image and handling failures.
 Table~\ref{tab:platform-comparison} summarises the comparison.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Comparison of the platform with related products and reference architectures}
 \label{tab:platform-comparison}
-\small
-\begin{tabularx}{\textwidth}{p{0.15\textwidth} X X X X}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} X}
 \toprule
 \textbf{ASPECT} & \textbf{YOUTUBE / VIMEO} & \textbf{NETFLIX (COSMOS)} & \textbf{AWS VOD SOLUTION} & \textbf{THIS PROJECT} \\
 \midrule
@@ -76,9 +73,8 @@ A serverless container runs a container image without the developer provisioning
 virtual machines underneath, and is billed for the time it runs rather than for capacity kept
 available. AWS Fargate provides this model, and AWS Batch can schedule jobs onto it through compute
 environments of type \status{fargate} or \status{fargate\_spot}~\cite{awsbatchfargate}. Spot
-capacity uses spare AWS capacity at a lower price and may be reclaimed; this project therefore
-places a Spot environment first and an On-Demand environment second behind the same job queue, so
-that jobs run on Spot whenever it is available and overflow to On-Demand otherwise.
+capacity is cheaper but may be reclaimed, so this project places a Spot environment first and an
+On-Demand environment second behind the same job queue, to which jobs overflow.
 
 Figure~\ref{fig:compute-models} contrasts this model with an always-on server for a workload of
 three hundred five-minute videos per month. Measured on the production system, a 1080p video costs
@@ -91,11 +87,11 @@ job ends, and a burst is absorbed by the queue up to the configured maximum numb
 at the On-Demand rate, the same month costs about 8.47~USD instead of 286.16~USD;
 Section~\ref{sec:cost-analysis} gives the full calculation.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{images/07-compute-models.png}
-\caption{\textit{Compute models for a bursty transcoding workload: an always-on instance compared
-with on-demand serverless containers}}
+\caption{Compute models for a bursty transcoding workload: an always-on instance compared
+with on-demand serverless containers}
 \label{fig:compute-models}
 \end{figure}
 
@@ -155,11 +151,11 @@ before choosing~\cite{hlsjs}. For the transcoding side, the consequence is that 
 the number of renditions, since each one is encoded separately even though the source is decoded
 only once.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.9\textwidth]{images/06-hls-abr.png}
-\caption{\textit{HLS renditions produced from one source file, and an illustrative session in
-which the player changes rendition at segment boundaries as its measured throughput changes}}
+\caption{HLS renditions produced from one source file, and an illustrative session in
+which the player changes rendition at segment boundaries as its measured throughput changes}
 \label{fig:hls-abr}
 \end{figure}
 
@@ -191,12 +187,12 @@ Table~\ref{tab:tech-stack} lists the technology chosen for each part of the syst
 alternative considered and the reason for the choice; the paragraphs after it explain the less
 obvious decisions.
 
-\begin{table}[H]
+\begin{table}[!t]
 \centering
 \caption{Technology choices, alternatives and reasons}
 \label{tab:tech-stack}
-\small
-\begin{tabularx}{\textwidth}{p{0.15\textwidth} p{0.18\textwidth} p{0.21\textwidth} X}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.19\textwidth} X}
 \toprule
 \textbf{PART} & \textbf{CHOICE} & \textbf{ALTERNATIVE} & \textbf{REASON} \\
 \midrule
@@ -220,28 +216,24 @@ CI/CD & GitHub Actions & Separate CI server & Source already on GitHub; deploys 
 \end{table}
 
 The API is written in TypeScript on Node.js~22. Its work is almost entirely input and output:
-checking a token, reading a document, signing a uniform resource locator (URL). The heavy computation is delegated to the
+checking a token, reading a document, signing a uniform resource locator (URL). Heavy computation runs in the
 containers, so the event loop of Node.js suits it, and one language across the API, the Lambda
-steps, the transcoder and the web client lets them share a single package of schemas that both the
-producer and the consumer of each event validate. Running the API as one Express application inside
+steps, the transcoder and the web client lets them share one package of event schemas. Running the API as one Express application inside
 one Lambda function keeps the code of an ordinary web server while removing the server: AWS starts
 as many copies as there are concurrent requests and none when there are none.
 
 MongoDB Atlas holds the documents: users, channels, videos, comments, playlists and moderation
-records. Its search feature provides full-text search embedded in the same database~\cite{mongodbsearch},
-which avoids running a separate search cluster. The project uses the free tier of Atlas, and keeps
-the data written every few seconds of playback in Amazon DynamoDB, billed per request and able to
+records, and its search feature provides full-text search in the same database~\cite{mongodbsearch}. The project uses the free tier of Atlas, and keeps
+the data written every few seconds of playback in Amazon DynamoDB, which bills per request and can
 expire entries on its own (Section~\ref{sec:database-design}).
 
 The services behind the platform plans are chosen so that they cost nothing while unused. Automatic
-captions could run an open speech recognition model such as Whisper in a Fargate task, which would
-keep the processing on the same compute, but the model would have to be packaged, its image pulled for
-every job and its accuracy on Vietnamese checked by the team; Amazon Transcribe identifies the
+captions could run an open model such as Whisper in a Fargate task, but the model would have to be
+packaged and its accuracy on Vietnamese checked by the team; Amazon Transcribe identifies the
 language, writes WebVTT subtitles and bills per second of audio~\cite{awstranscribe}. Payments use
 Stripe Checkout, a payment page hosted by Stripe, so card data never passes through the platform and
 the plan is set only by signed events~\cite{stripecheckout}.
 
-Playback uses hls.js rather than the browser's native HLS support even in browsers that have it.
-Access to the processed files is granted by a signed policy that must be appended to every playlist
-and segment request, and only hls.js lets the application change each request before it is sent.
-Chapter~\ref{chap:design} explains this access scheme in detail.
+Playback uses hls.js even in browsers with native HLS support: every playlist and segment request
+must carry a signed policy, and only hls.js lets the application change each request before it is
+sent (Chapter~\ref{chap:design}).

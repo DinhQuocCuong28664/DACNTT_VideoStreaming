@@ -16,11 +16,11 @@ Table~\ref{tab:workspaces} lists the workspaces and where each one runs. Every w
 a single file with esbuild, so a Lambda package or the container image carries no
 \name{node\_modules} folder.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{Workspaces of the repository and where each one runs}
 \label{tab:workspaces}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.25\textwidth}}
 \toprule
 \textbf{WORKSPACE} & \textbf{CONTENT} & \textbf{RUNS ON} \\
@@ -158,11 +158,11 @@ is the security gate: Gitleaks scans the whole history for secrets, Trivy scans 
 \name{eslint-plugin-security} analyses the code statically. The security jobs are required checks of
 the rule that protects the main branch, so a pull request cannot be merged while one of them fails.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{images/03-cicd-pipeline.png}
-\caption{\textit{The checks run by GitHub Actions on every push and pull request, and the deployment
-workflow that releases a merge to staging and, after an approval, to production}}
+\caption{The checks run by GitHub Actions on every push and pull request, and the deployment
+workflow that releases a merge to staging and, after an approval, to production}
 \label{fig:cicd}
 \end{figure}
 
@@ -202,7 +202,7 @@ Worker, the secrets and the seed data change rarely and are still applied by han
 Several problems appeared between a design that was correct on paper and a system that behaved
 correctly once deployed. Table~\ref{tab:challenges} lists them with their causes and resolutions.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{Problems met during development, their causes and resolutions}
 \label{tab:challenges}
@@ -261,11 +261,11 @@ the logic of each workspace without the cloud; the smoke test checks FFmpeg insi
 end-to-end tests check the deployed system through a browser. The acceptance checklist of the design
 lists the edge cases each part must handle, and each line of it is covered by at least one test.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{Test levels, their size and where they run}
 \label{tab:test-levels}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}X}
 \toprule
 \textbf{LEVEL} & \textbf{SIZE} & \textbf{WHAT IT CHECKS AND WHERE} \\

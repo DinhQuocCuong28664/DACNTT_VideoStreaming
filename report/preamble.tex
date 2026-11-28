@@ -45,6 +45,35 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{longtable}  % Bảng trải dài nhiều trang (danh mục viết tắt)
+% Cột X của tabularx canh trái: canh đều hai bên làm giãn chữ trong cột hẹp.
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ----- Đặt hình và bảng -----
+%
+% Cho phép hình và bảng chiếm phần lớn một trang có chữ, để chữ chảy vào chỗ trống thay vì để
+% trống nửa trang rồi đẩy hình sang trang sau. Trang chỉ có hình giữ cách căn giữa mặc định: các
+% hình xoay ngang (sidewaysfigure) cao gần bằng trang và bị cắt mép khi xếp từ trên xuống.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+% Lề phải của mục lục và danh mục hình, bảng rộng hơn mặc định (2,55em), để một tiêu đề dài
+% xuống dòng thay vì chạy sát vào số trang.
+\makeatletter
+\renewcommand{\@tocrmarg}{3.5em}
+\makeatother
+
+% ----- Ảnh chụp màn hình -----
+%
+% Ảnh nền trắng đặt trên giấy trắng thì không thấy mép ảnh; viền xám nhạt cho thấy ranh giới.
+% Tham số: {chiều rộng}{tệp ảnh}
+\newcommand{\screenshot}[2]{%
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}%
+  \fcolorbox{gray!45}{white}{\includegraphics[width=\dimexpr#1-1pt\relax]{#2}}}%
+}
 
 % ----- Math + Times New Roman -----
 %

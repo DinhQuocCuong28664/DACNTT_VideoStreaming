@@ -13,11 +13,11 @@ content within the rules. Table~\ref{tab:stakeholders} lists each group, what it
 requirements of Sections~\ref{sec:functional-requirements} and \ref{sec:nonfunctional-requirements}
 that answer those needs.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{Stakeholders, their needs and the requirements that serve them}
 \label{tab:stakeholders}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.21\textwidth} X >{\raggedright\arraybackslash}p{0.23\textwidth}}
 \toprule
 \textbf{STAKEHOLDER} & \textbf{NEEDS} & \textbf{REQUIREMENTS} \\
@@ -55,12 +55,12 @@ rather than its users.
 Table~\ref{tab:functional-requirements} lists the functional requirements of the platform. Each has
 an identifier so that it can be traced through the use cases, the design and the evaluation.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Functional requirements of accounts, uploading, processing and watching}
 \label{tab:functional-requirements}
-\small
-\begin{tabularx}{\textwidth}{p{0.07\textwidth} p{0.2\textwidth} X}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.2\textwidth} X}
 \toprule
 \textbf{ID} & \textbf{REQUIREMENT} & \textbf{DESCRIPTION} \\
 \midrule
@@ -80,12 +80,12 @@ FR-09 & Discovery & A home feed of the newest videos, full-text search over vide
 Table~\ref{tab:functional-requirements-community} continues with the requirements of the community,
 the library and the creator's channel.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Functional requirements of the community, the library and the channel}
 \label{tab:functional-requirements-community}
-\small
-\begin{tabularx}{\textwidth}{p{0.07\textwidth} p{0.2\textwidth} X}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.2\textwidth} X}
 \toprule
 \textbf{ID} & \textbf{REQUIREMENT} & \textbf{DESCRIPTION} \\
 \midrule
@@ -104,12 +104,12 @@ FR-17 & Interface & Light and dark themes, Vietnamese and English, and dedicated
 Table~\ref{tab:functional-requirements-moderation} continues the list with the requirements of
 moderation and operation.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Functional requirements of moderation and operation}
 \label{tab:functional-requirements-moderation}
-\small
-\begin{tabularx}{\textwidth}{p{0.07\textwidth} p{0.2\textwidth} X}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.2\textwidth} X}
 \toprule
 \textbf{ID} & \textbf{REQUIREMENT} & \textbf{DESCRIPTION} \\
 \midrule
@@ -126,12 +126,12 @@ FR-23 & Role management & An administrator assigns the roles user, operator, aud
 Table~\ref{tab:functional-requirements-plans} continues with the platform plans, which set how
 far each creator may use the costly parts of the system.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Functional requirements of platform plans}
 \label{tab:functional-requirements-plans}
-\small
-\begin{tabularx}{\textwidth}{p{0.07\textwidth} p{0.2\textwidth} X}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.2\textwidth} X}
 \toprule
 \textbf{ID} & \textbf{REQUIREMENT} & \textbf{DESCRIPTION} \\
 \midrule
@@ -145,12 +145,12 @@ FR-26 & Priority and length limits & When processing capacity is short, the vide
 Table~\ref{tab:functional-requirements-admin} ends the list with what an administrator needs to run
 the platform as a whole rather than one video at a time.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Functional requirements of platform administration}
 \label{tab:functional-requirements-admin}
-\small
-\begin{tabularx}{\textwidth}{p{0.07\textwidth} p{0.2\textwidth} X}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.07\textwidth} >{\raggedright\arraybackslash}p{0.2\textwidth} X}
 \toprule
 \textbf{ID} & \textbf{REQUIREMENT} & \textbf{DESCRIPTION} \\
 \midrule
@@ -175,12 +175,12 @@ The non-functional requirements are listed in Table~\ref{tab:nonfunctional-requi
 quality can be measured, the requirement states a target, and Section~\ref{sec:nfr-evidence} sets
 each target against the measurements of Chapter~\ref{chap:evaluation}.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Non-functional requirements of the system}
 \label{tab:nonfunctional-requirements}
-\small
-\begin{tabularx}{\textwidth}{p{0.08\textwidth} p{0.17\textwidth} X}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.08\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth} X}
 \toprule
 \textbf{ID} & \textbf{ATTRIBUTE} & \textbf{REQUIREMENT} \\
 \midrule
@@ -222,10 +222,10 @@ cases open to everyone are linked once. Watching includes resuming from the last
 counting a view, which the player does without any action from the viewer. Google takes part in
 signing in as a supporting actor~\cite{cockburn2001}, an outside system that the use case calls.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.94\textwidth]{images/05-use-case.png}
-\caption{\textit{Use case diagram of viewers}}
+\caption{Use case diagram of viewers}
 \label{fig:use-case}
 \end{figure}
 
@@ -237,10 +237,10 @@ it when the video becomes public. Time is the actor of the scheduled publication
 model a use case that a clock starts~\cite{pilone2005uml}. The payment provider, Amazon
 Rekognition and Amazon Transcribe are supporting actors.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.94\textwidth]{images/20-use-case-creator.png}
-\caption{\textit{Use case diagram of creators}}
+\caption{Use case diagram of creators}
 \label{fig:use-case-creator}
 \end{figure}
 
@@ -249,10 +249,10 @@ only staff can take: what the screening holds back, a report from a viewer, and 
 owner of a removed video. Each staff use case is drawn once, at the role that owns it, and the
 administrator specialises both the operator and the auditor, so it can do their work too.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.975\textwidth]{images/10-use-case-staff.png}
-\caption{\textit{Use case diagram of moderation and operation}}
+\caption{Use case diagram of moderation and operation}
 \label{fig:use-case-staff}
 \end{figure}
 
@@ -267,7 +267,7 @@ lists its actor, the requirements it serves, the main flow and the alternative f
 the step they branch from. Uploading (Table~\ref{tab:usecase-upload}) and transcoding
 (Table~\ref{tab:uc-transcode}) are the two that shape the architecture most.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{Use cases, their actors and their requirements}
 \label{tab:uc-summary}

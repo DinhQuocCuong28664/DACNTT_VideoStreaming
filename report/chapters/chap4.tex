@@ -22,8 +22,8 @@ buckets through Origin Access Control.
 \begin{sidewaysfigure}
 \centering
 \includegraphics[width=\textheight]{images/01-architecture-overview.png}
-\caption{\textit{Architecture of the platform and its deployment boundaries; the numbered steps
-are listed in the key on the left}}
+\caption{Architecture of the platform and its deployment boundaries; the numbered steps
+are listed in the key on the left}
 \label{fig:architecture}
 \end{sidewaysfigure}
 
@@ -106,11 +106,11 @@ duration, the rungs of the ladder, the path and, for a long video, the chunk pla
 through \name{TooLong} to \name{MarkFailed} with the error \name{VideoTooLong} before any Batch job is
 submitted, and the owner sees the reason on the video without an alert to the operators.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{images/21-state-machine.png}
-\caption{\textit{State machine of the transcoding workflow, with its Catch transitions and retry
-rules}}
+\caption{State machine of the transcoding workflow, with its Catch transitions and retry
+rules}
 \label{fig:state-machine}
 \end{figure}
 
@@ -147,11 +147,11 @@ owners on a paid plan. When capacity is short, AWS Batch places jobs from the qu
 first~\cite{awsbatchqueues}; when it is free, every job starts at once whatever its queue, so the
 priority costs nothing and only changes the order of waiting.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Batch job roles, their size and their queue}
 \label{tab:compute-roles}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.12\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.10\textwidth} >{\raggedright\arraybackslash}X}
 \toprule
 \textbf{ROLE} & \textbf{SIZE} & \textbf{QUEUE} & \textbf{WORK} \\
@@ -187,7 +187,7 @@ Figure~\ref{fig:hls-output} shows what the folder contains and which tags live i
 \begin{sidewaysfigure}
 \centering
 \includegraphics[width=\textheight]{images/22-hls-output.png}
-\caption{\textit{HLS package of one video in the processed bucket, and where its key comes from}}
+\caption{HLS package of one video in the processed bucket, and where its key comes from}
 \label{fig:hls-output}
 \end{sidewaysfigure}
 
@@ -259,7 +259,7 @@ processes would decode the same frames six times.
 \begin{sidewaysfigure}
 \centering
 \includegraphics[width=\textheight]{images/23-ffmpeg-graph.png}
-\caption{\textit{FFmpeg processing graph of a single-path encode: one decode, one chain per rung}}
+\caption{FFmpeg processing graph of a single-path encode: one decode, one chain per rung}
 \label{fig:ffmpeg-graph}
 \end{sidewaysfigure}
 
@@ -293,11 +293,11 @@ buffer, up to a third more, and a segment file also holds the audio and the MPEG
 188-byte packets. The measured peaks of Section~\ref{sec:bitrate-evaluation} therefore lie up to
 6.6\% above the video cap plus the audio rate.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{The six-rung Capped-CRF ladder}
 \label{tab:ladder}
-\small
+\footnotesize
 \begin{tabular}{l c c c c}
 \toprule
 \textbf{RUNG} & \textbf{CRF} & \textbf{MAXRATE (KBIT/S)} & \textbf{BUFSIZE (KBIT)} & \textbf{AUDIO (KBIT/S)} \\
@@ -336,7 +336,7 @@ separate containers, then joins the results into ordinary playlists.
 \begin{sidewaysfigure}
 \centering
 \includegraphics[width=\textheight]{images/25-chunked-path.png}
-\caption{\textit{The chunked path: plan on GOP boundaries, parallel encoding, checked join}}
+\caption{The chunked path: plan on GOP boundaries, parallel encoding, checked join}
 \label{fig:chunked-path}
 \end{sidewaysfigure}
 
@@ -374,10 +374,10 @@ only to a request that carries a policy signed for that video. The second makes 
 without the key: every segment is encrypted with AES-128, and the key is released only by the API
 after it checks access. Figure~\ref{fig:playback-sequence} shows how a player passes both.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.95\textwidth]{images/17-playback-sequence.png}
-\caption{\textit{Playback of an encrypted video: grant, signed CDN requests and key delivery}}
+\caption{Playback of an encrypted video: grant, signed CDN requests and key delivery}
 \label{fig:playback-sequence}
 \end{figure}
 
@@ -419,10 +419,10 @@ declared \texttt{BANDWIDTH} fits under it~\cite{hlsjs}. The switch takes effect 
 boundary. If the buffer runs low while a segment is still downloading slowly, the player abandons it
 and loads a lower rendition at once rather than stalling.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{images/26-abr-loop.png}
-\caption{\textit{Quality selection loop of hls.js with the settings of the player}}
+\caption{Quality selection loop of hls.js with the settings of the player}
 \label{fig:abr-loop}
 \end{figure}
 
@@ -462,7 +462,7 @@ known from Hacker News.
 \begin{sidewaysfigure}
 \centering
 \includegraphics[width=\textheight]{images/04-database-erd.png}
-\caption{\textit{Collections of the product in MongoDB, with their keys and unique indexes}}
+\caption{Collections of the product in MongoDB, with their keys and unique indexes}
 \label{fig:erd}
 \end{sidewaysfigure}
 
@@ -492,11 +492,11 @@ reports progress every minute, so writing these records to MongoDB would spend t
 whole platform on bookkeeping. Amazon DynamoDB on demand is billed per request and expires entries
 by itself.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Short-lived key-value data in DynamoDB}
 \label{tab:kv-tables}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.22\textwidth}}
 \toprule
 \textbf{TABLE} & \textbf{CONTENT} & \textbf{EXPIRY} \\
@@ -531,7 +531,7 @@ or skips an item while new videos are published. A signed-in request carries a b
 \texttt{Authorization} header. Request bodies are limited to 64~kB, because no video data passes
 through the API. Table~\ref{tab:api-routes} lists the route groups.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{Route groups of the API}
 \label{tab:api-routes}
@@ -572,10 +572,10 @@ the interface returns control and shows the video in the creator studio with its
 progress, and only when the workflow marks it ready does it join the feed. The interface therefore
 has to show a video that exists but cannot yet be played, which is why its states are explicit.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.9\textwidth]{images/08-user-flow.png}
-\caption{\textit{User flow from an anonymous visit to a published video}}
+\caption{User flow from an anonymous visit to a published video}
 \label{fig:user-flow}
 \end{figure}
 
@@ -669,11 +669,11 @@ worst case is known in advance and stays near half of the limit. The functions o
 need no database, the starter, the probe and the stitch, open no connection at all, and idle
 instances release theirs after a minute.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{MongoDB connection budget of the production environment}
 \label{tab:connection-budget}
-\small
+\footnotesize
 \begin{tabular}{l c c c}
 \toprule
 \textbf{FUNCTION} & \textbf{RESERVED INSTANCES} & \textbf{POOL} & \textbf{MAXIMUM CONNECTIONS} \\
