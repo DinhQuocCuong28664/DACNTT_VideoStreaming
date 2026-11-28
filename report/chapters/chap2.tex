@@ -13,12 +13,10 @@ this project: channels, subscriptions, comments, playlists, paid memberships and
 with analytics are all features its users expect. Its documentation asks creators to upload an MP4
 file with H.264 video and Advanced Audio Coding (AAC) audio, about 8~Mbit/s for 1080p at 30 frames per
 second~\cite{youtubeencoding}, which shows that the platform treats the upload as a high-quality
-master and produces its own delivery formats from it. Vimeo, developed by Vimeo, Inc., targets
-creators and businesses rather than a mass audience. It accepts H.264, H.265 or ProRes and
+master and produces its own delivery formats from it. Vimeo targets creators and businesses; it accepts H.264, H.265 or ProRes and
 recommends encoding the upload at a constant rate factor (CRF) of 18 or below~\cite{vimeocompression},
-again a quality-targeted master from which the platform builds its own renditions. Neither
-platform documents its internal pipeline, and neither can be self-hosted, so they serve here as the
-reference for features and user expectations rather than for architecture.
+again a quality-targeted master. Neither platform documents its pipeline, so both serve here as the
+reference for features rather than for architecture.
 
 Netflix offers the most thoroughly documented pipeline. Its video processing was rebuilt as
 independent services, for inspection, encoding and quality measurement, on a platform called
@@ -34,10 +32,9 @@ entirely from managed services~\cite{awsvod}. An upload to Amazon S3 starts an A
 workflow, AWS Elemental MediaConvert produces the renditions, and Amazon CloudFront delivers them.
 The architecture of this project follows the same overall shape, a workflow engine that owns each
 video, but replaces MediaConvert with FFmpeg in containers on AWS Batch and Fargate. This
-substitution is the central trade-off of the project. MediaConvert needs almost no operational
-effort but is billed per minute of output and fixes what the encoder can do, whereas a
-self-packaged container is cheaper per unit of work and fully controllable, at the price of
-maintaining the image and handling failures in the team's own code.
+substitution is the central trade-off of the project: MediaConvert needs almost no operational
+effort but is billed per minute of output, whereas a self-packaged container is cheaper and fully
+controllable, at the price of maintaining the image and handling failures.
 Table~\ref{tab:platform-comparison} summarises the comparison.
 
 \begin{table}[!htbp]
@@ -76,9 +73,8 @@ A serverless container runs a container image without the developer provisioning
 virtual machines underneath, and is billed for the time it runs rather than for capacity kept
 available. AWS Fargate provides this model, and AWS Batch can schedule jobs onto it through compute
 environments of type \status{fargate} or \status{fargate\_spot}~\cite{awsbatchfargate}. Spot
-capacity uses spare AWS capacity at a lower price and may be reclaimed; this project therefore
-places a Spot environment first and an On-Demand environment second behind the same job queue, so
-that jobs run on Spot whenever it is available and overflow to On-Demand otherwise.
+capacity is cheaper but may be reclaimed, so this project places a Spot environment first and an
+On-Demand environment second behind the same job queue, to which jobs overflow.
 
 Figure~\ref{fig:compute-models} contrasts this model with an always-on server for a workload of
 three hundred five-minute videos per month. Measured on the production system, a 1080p video costs

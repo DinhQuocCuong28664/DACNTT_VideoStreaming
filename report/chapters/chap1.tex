@@ -134,17 +134,33 @@ through events, and a single function owns every processing state written to the
 \section{Structure of the Report}
 \label{sec:structure}
 
-The rest of this report is organised as follows. Chapter~\ref{chap:literature} reviews comparable
-platforms, explains the models behind the design and justifies the choice of technologies.
-Chapter~\ref{chap:requirements} describes the users and stakeholders, states the functional and
-non-functional requirements, and models the use cases. Chapter~\ref{chap:design} presents the
-architecture, analyses the transcoding workflow and the HLS output in detail, and describes the
-database, the API, the interface, security and content moderation.
-Chapter~\ref{chap:implementation} covers the implementation of each part, the infrastructure code,
-the problems met during development and the automated tests. Chapter~\ref{chap:evaluation}
-presents the deployed system and measures playback, transcoding, behaviour under load and cost, then
-sets the requirements against this evidence. Chapter~\ref{chap:conclusion} compares the results with
-the objectives and states the strengths, limitations and future work. The appendices hold the detail
-that the chapters summarise: the use case specifications, the API reference, the design of
-moderation, plans and captions, the environment variables, the installation guide, the screens of the
-application and the raw measurement data.
+The rest of this report follows the order in which the system was built: the background first, then
+what the platform must do, how it is designed and built, and finally how well it works.
+
+\begin{itemize}
+  \item \textbf{Chapter~\ref{chap:literature}, Literature Review and Technologies,} compares the
+    platform with YouTube, Vimeo, the Netflix pipeline and the AWS reference solution, explains the
+    models the design rests on (serverless containers, event-driven orchestration, HTTP Live
+    Streaming and adaptive bitrate, the bitrate ladder) and justifies the technology chosen for each
+    part.
+  \item \textbf{Chapter~\ref{chap:requirements}, Requirements Analysis,} describes the users and
+    stakeholders, states the functional and non-functional requirements, and models them as use
+    cases checked against the routes of the API.
+  \item \textbf{Chapter~\ref{chap:design}, System Design,} presents the architecture, follows a video
+    through the transcoding workflow, the FFmpeg graph and the chunked path to its HLS package,
+    explains protected delivery and adaptive playback, and describes the database, the API, the
+    interface, security and content moderation.
+  \item \textbf{Chapter~\ref{chap:implementation}, Development and Testing,} covers the
+    implementation of each part, the infrastructure code and the deployment workflow, the problems
+    met during development and the automated tests.
+  \item \textbf{Chapter~\ref{chap:evaluation}, Deployment and Evaluation,} shows the deployed system
+    and measures playback start, transcoding time, behaviour under a burst of uploads and cost, then
+    sets each non-functional requirement against this evidence.
+  \item \textbf{Chapter~\ref{chap:conclusion}, Conclusion and Future Work,} compares the results with
+    the objectives and states the strengths, the limitations and the work that would extend the
+    platform.
+\end{itemize}
+
+The appendices hold the detail that the chapters summarise: the use case specifications, the API
+reference, the design of moderation, plans and captions, the environment variables, the
+installation guide, the screens of the application and the raw measurement data.
