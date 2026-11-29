@@ -5,8 +5,7 @@
 \label{sec:background}
 
 Video has become the dominant form of content on the Internet, and platforms such as YouTube and
-Vimeo have made uploading and sharing video an everyday activity. Behind that apparent simplicity
-lies a demanding engineering problem. A source file may use any container, codec, resolution or
+Vimeo have made uploading and sharing video an everyday activity. A source file may use any container, codec, resolution or
 frame rate, yet the platform must deliver a stream that starts quickly on every device and adapts
 to whatever bandwidth the viewer has at that moment.
 
@@ -17,8 +16,7 @@ player chooses among them while it plays according to the throughput it measures
 Adaptive Bitrate Streaming (ABR), lets playback lower its quality when a connection weakens instead
 of stalling.
 
-Producing those renditions is expensive, and this is where the architectural difficulty lies.
-Transcoding is a bursty workload: it needs many processor cores while a video is being encoded and
+Producing those renditions is expensive, and the load is uneven. Transcoding is a bursty workload: it needs many processor cores while a video is being encoded and
 none while nobody uploads. A platform that keeps servers running to wait for uploads pays for idle
 capacity most of the time, while a platform sized for the average load cannot absorb a burst of
 uploads and makes them wait. This tension between idle cost and burst capacity motivates the
@@ -109,7 +107,7 @@ number of hours in a month; Section~\ref{sec:cost-analysis} compares it with an 
 sized for the same work. This makes video hosting affordable for a service whose uploads are
 intermittent, which describes most platforms before they grow large.
 
-The design also addresses a requirement that is easy to state and easy to get wrong. Marking a video
+The design also protects private videos at the level of their files, because marking a video
 private means nothing if its segments remain reachable by anyone who knows their address. Here the
 processed files stay in a private bucket that only the content delivery network can read, the
 network accepts only requests signed for one video, and the segments are encrypted with a key that
@@ -120,7 +118,7 @@ serves user-owned media from object storage.
 \label{sec:contributions}
 
 The main contribution of this work is an end-to-end demonstration that serverless containers,
-coordinated by a workflow engine, can serve as the transcoding backbone of a video platform, with a
+coordinated by a workflow engine, can do all the transcoding of a video platform, with a
 measured account of what that choice costs and what it delivers. Several parts can be reused on
 their own. An upload event travels from Amazon S3 through a queue to a Step Functions execution
 named after the video and its upload version, so a duplicated event never starts a second run.
