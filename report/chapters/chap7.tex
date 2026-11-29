@@ -40,12 +40,12 @@ against 309.56~USD for an always-on server, and a burst of uploads is absorbed b
 failing: in the burst of Section~\ref{sec:burst-evaluation}, no video failed once its file had
 reached Amazon S3.
 
-The work grows with the content, not with the path. Every measured video needed between 4.5 and
+The work is proportional to the length of a video, on both paths. Every measured video needed between 4.5 and
 5.8~vCPU-seconds per second of source, from a 36-second clip to a four-hour video, so cost and
 capacity can be predicted from the length of a catalogue. The range is an estimate rather than a
 constant, and harder content could sit above it (Section~\ref{sec:size-evaluation}).
 
-The output is honest to the player. Every segment of a rung starts with a key frame at the same
+The playlists describe the segments accurately. Every segment of a rung starts with a key frame at the same
 instant, and the declared bandwidth of every rung equals the measured peak of its segments
 (Section~\ref{sec:bitrate-evaluation}). The player therefore switches without a gap and chooses a rung
 it can sustain: on a link of 500~kbit/s it settled on the rung that fits and played without a stall.
