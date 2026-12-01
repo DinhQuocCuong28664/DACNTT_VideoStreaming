@@ -295,3 +295,7 @@ video is ready, plays it through the CDN with its key, edits it in the studio an
 other files cover the pages of a guest, a viewer, a creator and an administrator, and the embedded
 player inside a page of another origin. All 27 tests pass against production; the measured behaviour of the deployed system is presented in
 Chapter~\ref{chap:evaluation}.
+
+The three levels divide the work by what each one needs. Unit tests need only the code and
+run on every push, the image checks need the built container, and the end-to-end tests need a
+deployed environment, which is why they run after each deployment rather than on every push.

@@ -435,3 +435,15 @@ NFR-10 Maintainability & The security jobs are required checks of the main branc
 NFR-11 Bounded paid services & Caption minutes are reserved by one conditional update and refunded on failure, covered by thirteen unit tests (Section~\ref{sec:testing}); the cap bounds Transcribe at 0.48~USD per creator and month at most (Section~\ref{sec:cost-analysis}); payments run in Stripe test mode & Met in tests; not yet exercised by real users \\
 \end{longtable}
 }
+
+Read together, the evidence in Table~\ref{tab:nfr-evidence} is of two kinds. NFR-04, NFR-06,
+NFR-07, NFR-09 and NFR-10 hold by construction: they follow from how the infrastructure and the
+checks are configured, and a single request or a reading of the configuration shows them. NFR-01,
+NFR-02, NFR-03 and NFR-05 rest on measurements made between one and five times each on the
+production system, so they show that the targets can be met rather than how often they are met
+under every load. Two results carry a condition. NFR-08 holds only because the runs with damaged
+files exposed two defects that were fixed first, and NFR-11 is covered by tests while no real
+creator has yet paid for a plan. For every row, Table~\ref{tab:provenance} names the result file
+behind the value, so a reader can check it against the raw output of the run rather than against
+this summary; the same table does this for every figure and table of the chapter. Chapter~\ref{chap:conclusion} returns to these limits when it sets the results against
+the objectives.
