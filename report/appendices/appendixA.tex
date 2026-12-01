@@ -146,3 +146,14 @@ the global one of 300 requests a minute.
 \texttt{/admin/settings} & GET, PUT & \texttt{settings:manage} & Read or set the screening and caption switches, with their log \\
 \end{longtable}
 \end{footnotesize}
+
+The staff routes at the end of the table follow one pattern. Each route requires exactly one
+permission, and a role grants a set of permissions, so moving a duty from one role to another
+changes the table of roles rather than the code of a route. Reading routes, such as the reports
+of a video, the open appeals or the decision log, never change anything. The routes that decide,
+such as removing a video, rejecting an appeal or labelling an audit sample, also record the decision
+with the person who made it and the reason code, which is how the decision log of the console and
+the error rates of Figure~\ref{fig:ui-console} are built. Two logs are only ever appended to: the
+changes of role and the changes of the two switches. The API has no route that edits or deletes an
+entry of either, so the history of who could do what, and when a paid service was turned on or off,
+cannot be rewritten through the API.

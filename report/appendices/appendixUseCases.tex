@@ -771,3 +771,19 @@ Alternative flows &
 Postcondition & The switch is in force for later videos, and the change is logged. \\
 \end{longtable}
 }
+
+Across the twenty-four specifications the server answers with a small set of status codes, each
+with one meaning. A 400 marks a request that cannot be accepted as sent, such as a field that fails
+validation; 401 a missing or expired session or token; 403 a person who is known but not allowed,
+such as a staff member without the permission a route requires; 404 a resource that does not exist
+or that the access rule hides from the requester, so that a private video cannot be told apart from
+a missing one; 409 a request that conflicts with the current state, such as a handle already taken,
+an appeal already open or a switch locked by the infrastructure; and 429 a request over a rate
+limit. Next to the status, the body of every error carries a stable code (Appendix~\ref{app:api}),
+so the interface can show a message for the exact case rather than for the status alone.
+
+The alternative flows are numbered after the step of the main flow from which they branch, and a
+letter tells several branches of one step apart, so 2a and 2b both leave the main flow at step 2.
+Each specification names the requirements it serves, and Table~\ref{tab:uc-summary} lists the same
+links in brief, so a requirement of Chapter~\ref{chap:requirements} can be followed to the flows
+that realise it.

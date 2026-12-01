@@ -183,3 +183,18 @@ Table~\ref{tab:raw-prices} gives the list prices read for the cost comparison of
 Table~\ref{tab:cost-comparison} and for the automatic captions.
 
 \input{generated/tab-v2-prices}
+
+The prices were read through the AWS Price List Query API on 4, 5 and 15 November 2026 and saved in
+the result files that Table~\ref{tab:provenance} lists, so the cost figures of the report can be
+recomputed from them. Two comparisons follow directly from the table. An encoding task of the size
+the workflow uses, 4 vCPUs and 8 GB, costs $4 \times 0.05056 + 8 \times 0.00553 \approx 0.246$~USD an
+hour on Fargate On-Demand, about a quarter more than a c6i.xlarge instance with the same vCPUs and
+memory at 0.196~USD. The serverless design pays this premium only for the hours in which a task
+runs, while an instance kept for uploads pays its price for every hour of the month, which is why
+the monthly comparison of Section~\ref{sec:cost-analysis} favours the tasks.
+
+The paid services are bounded in the same way. Screening samples at most 120 frames of a video, so
+it costs at most $120 \times 0.0013 = 0.156$~USD per video, however long the video is. Captions are
+billed per second of audio, and the cap of 0.48~USD per creator and month buys 80 minutes at the
+batch price of Amazon Transcribe. Lambda, S3 and DynamoDB are billed per request or per stored
+gigabyte, so with no uploads and no viewers these parts cost close to nothing.

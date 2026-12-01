@@ -105,3 +105,14 @@ At minimum, the API needs the variables marked as required and the three require
 Playback needs the CloudFront key pair, Google sign-in needs the client identifier on both the API and
 the web build, and e-mail needs the mail account. The pipeline runs without any of the optional values;
 screening is on unless it is switched off explicitly.
+
+The API reads its configuration once, when a new instance of the function starts. Plain settings come
+from the environment of the function and the secret fields from the single JSON secret of
+Table~\ref{tab:env-secret}, whose values are written into Secrets Manager by hand and so never appear
+in the code or in the environment of the function. Both are checked against a schema before the first request is served: a
+missing required field, a key shorter than 32 bytes or a Stripe key that does not look like a test or
+live key stops the instance with an error that names the field, rather than letting it answer
+requests with a broken setting. The check of the origin header can be turned off only when the
+environment is local or a test, so a deployed API always refuses a request that did not pass through
+the Worker. Because the secret is read only at start, a changed value takes effect in the instances
+that start after the change.

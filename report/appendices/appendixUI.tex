@@ -123,6 +123,13 @@ chosen window, here 30 days, and every account counts, the sample channels and t
 included. Below the tiles, one bar chart per day shows sign-ups, uploads and views, and the same
 numbers are available as a table.
 
+The overview reads the same data as the rest of the platform, with no copy kept for reporting. Counts
+of users, plans and videos, and the sign-ups and uploads of each day, come from the documents
+themselves, while views per day come from a roll-up that a scheduled function writes every hour, so
+the chart of views never scans every view of every video. The window can be set to 7, 30 or 90 days. Because the sample channels and the test
+accounts are counted with real users, the figures describe the activity of the deployed system
+rather than the size of an audience.
+
 \begin{figure}[H]
 \centering
 \screenshot{0.8\textwidth}{images/ui-admin-overview.png}
@@ -143,3 +150,17 @@ shows who turned each service on or off and when.
 \caption{Settings tab of the staff console with the switches of screening and automatic captions}
 \label{fig:ui-settings}
 \end{figure}
+
+Only an administrator can open this tab, since the API checks the permission to manage settings on
+both reading and changing the switches. A value chosen in the console wins over the default that
+Terraform sets for the environment, and each card says which of the two applies. The captions
+switch has one more limit: if the infrastructure was applied without automatic captions, no caption
+job can start whatever the console stores, so the API refuses to turn the switch on and names the
+variable an operator must apply first.
+
+A change takes effect for the next videos only. Screening applies to a video that starts processing
+after the change, and captions to a video that is published after it; a caption job that is already
+running still finishes. The figure was captured with screening switched off and captions on. The history keeps the two changes made on 23 November 2026, when the test
+account turned captions off and on again one second later. The API only appends to this history and
+never edits or deletes an entry, the same rule as for changes of role, and the tab shows the twenty
+most recent changes.
