@@ -1,0 +1,79 @@
+{
+  "tuan": 15,
+  "tuNgay": "14/11/2026",
+  "denNgay": "04/12/2026",
+  "deTai": "Xây dựng nền tảng chia sẻ video trực tuyến tích hợp hệ thống chuyển mã HLS tự động theo kiến trúc Serverless và hướng sự kiện",
+  "sinhVien": ["Đinh Quốc Cường (523H0008)", "Võ Huỳnh Minh Đức (523H0014)"],
+  "giangVien": "ThS. Mai Văn Mạnh",
+  "tyLeHoanThanh": "100%",
+
+  "moDau": "Tuần 15 là tuần cuối của kế hoạch: sửa báo cáo theo góp ý của giảng viên hướng dẫn, kiểm tra trùng lặp và nộp bài. Theo email của khoa ngày 25/11, hạn nộp mọi thứ là <b>23h59 ngày 04/12/2026</b>, nên báo cáo này tính đến hạn đó thay vì ngày 21/11 trong lịch. Hai việc dời từ tuần 14 (gửi thầy góp ý và Turnitin) đã làm xong. Nhóm cũng hoàn thiện ba tính năng còn lại của nền tảng, chuyển sang triển khai tự động, và làm poster thay cho bộ slide theo yêu cầu của khoa.",
+
+  "doiChieu": [
+    [
+      "Gửi báo cáo cho giảng viên hướng dẫn và sửa theo góp ý (dời từ tuần 14).",
+      "Đã hoàn thành. Góp ý của thầy về trình bày được sửa trong PR #126: danh mục hình và bảng bỏ chữ nghiêng, chữ trong bảng nhỏ lại, không còn trang thân bị trống nửa, ảnh chụp màn hình có viền, phụ lục F mô tả từng màn hình trước hình. Thân báo cáo được rút về <b>dưới 80 trang</b> theo quy định (PR #122), các trang cuối chương được viết thêm cho kín trang (PR #129).",
+      "Hoàn thành"
+    ],
+    [
+      "Kiểm tra trùng lặp qua Turnitin (dời từ tuần 14).",
+      "Đã hoàn thành. Kết quả <b>1 %</b>, dưới ngưỡng 20 % của khoa; nguồn trùng duy nhất là bài nộp khác của trường, chủ yếu ở trang bìa theo mẫu chung.",
+      "Hoàn thành"
+    ],
+    [
+      "Hoàn thiện bản kế hoạch và xin chữ ký giảng viên hướng dẫn.",
+      "Đã hoàn thành. Bản kế hoạch theo mẫu của khoa, một trang A4 ngang, đã được thầy ký xác nhận.",
+      "Hoàn thành"
+    ],
+    [
+      "Làm poster thay cho bộ slide (yêu cầu mới trong email của khoa).",
+      "Đã hoàn thành. Poster dựng trên mẫu của khoa, có bản tiếng Anh và tiếng Việt; bản tiếng Anh nằm trong file nộp.",
+      "Hoàn thành"
+    ],
+    [
+      "Đóng gói và nộp file nén trên ELIT.",
+      "File <i>MaiVanManh_523H0008_523H0014.zip</i> gồm báo cáo, mã nguồn, dữ liệu đo, báo cáo Turnitin, poster và kế hoạch đã ký; đã kiểm tra đủ thành phần, không chứa khoá bí mật. Nộp trên ELIT cùng báo cáo tuần này.",
+      "Hoàn thành"
+    ]
+  ],
+
+  "ketQuaKyThuat": [
+    "<b>Phụ đề tự động.</b> Video được tạo phụ đề bằng Amazon Transcribe, giới hạn số phút theo gói (PR #91). Người quản trị bật hoặc tắt dịch vụ trong trang cài đặt, mỗi lần đổi được ghi vào lịch sử (PR #97, #106).",
+    "<b>Hàng đợi ưu tiên cho gói trả phí.</b> Đo trên staging với 14 video: video của gói Plus chờ trung bình <b>82 s</b> trước khi job đầu tiên chạy, trong khi hai video miễn phí gửi cùng lúc chờ <b>187 s và 245 s</b> (PR #95).",
+    "<b>Giới hạn độ dài theo gói.</b> Trên production, một video 61 phút của tài khoản miễn phí (giới hạn 60 phút) bị dừng ở trạng thái ERROR sau <b>4,4 s</b>, không có job Batch nào được gửi (PR #96).",
+    "<b>Video bốn giờ chạy lại hai lần.</b> Kết quả cũ được xác nhận: trung vị ba lượt là <b>38,3 phút</b> (PR #114).",
+    "<b>Triển khai tự động.</b> Workflow <i>deploy.yml</i> nhận quyền qua GitHub OIDC, không lưu khoá AWS: mỗi lần merge tự triển khai lên staging, production chạy cùng commit và image sau khi chủ dự án duyệt (PR #115 đến #118). Ba lỗi gặp ở lần chạy đầu đều đã sửa.",
+    "<b>Sao lưu dữ liệu.</b> Bật khôi phục theo thời điểm (35 ngày) cho hai bảng DynamoDB và versioning (30 ngày) cho ba bucket (PR #127). Thay đổi đã lên staging, bản production đang chờ duyệt.",
+    "<b>Hoàn thiện giao diện xem video.</b> Phím tắt, chế độ rạp hát, trình phát thu nhỏ, tự phát video kế tiếp, danh sách phát, video thịnh hành và hashtag (PR #99 đến #113); trang tổng quan cho quản trị viên (PR #106)."
+  ],
+
+  "minhChung": [
+    ["report/main.pdf", "Báo cáo cuối, 148 trang, thân dưới 80 trang, 0 lỗi theo công cụ rà quy định."],
+    ["docs/results/runs/2026-11-14-v2-priority.json", "Phép đo hàng đợi ưu tiên trên staging, 14 video."],
+    ["docs/results/runs/2026-11-15-v2-length-limit.json", "Video 61 phút bị dừng vì vượt giới hạn của gói."],
+    ["docs/results/runs/2026-11-24-v2-s4-long-rerun.json", "Hai lượt chạy lại video bốn giờ trên production."],
+    [".github/workflows/deploy.yml, infra/envs/shared/github-deploy.tf", "Workflow triển khai và vai trò OIDC theo từng môi trường."],
+    ["infra/modules/kv, infra/modules/storage", "Khôi phục theo thời điểm cho DynamoDB và versioning cho bucket."],
+    ["docs/ops/deploy.md", "Quy trình phát hành, kèm đường làm tay dự phòng."]
+  ],
+
+  "lenhKiemTra": [
+    ["npm test", "380 bài kiểm thử đơn vị đạt"],
+    ["npx playwright test (thư mục e2e)", "27 kiểm thử đầu cuối đạt"],
+    ["pdflatex, bibtex, pdflatex ×2 trong report/", "0 overfull box, 0 tham chiếu thiếu"],
+    ["python .claude/skills/dacntt-report-rules/scripts/audit_report.py", "0 lỗi trình bày"]
+  ],
+
+  "gioiHan": [
+    "Bản nộp Turnitin là bản <b>trước</b> lần viết thêm các trang cuối chương (PR #129). Phần thêm chỉ khoảng 11 đoạn văn do nhóm tự viết, nên tỷ lệ trùng gần như không đổi.",
+    "Hàng đợi ưu tiên mới đo <b>một lần trên staging</b>, chưa đo trên production; ba gói trả phí dùng chung một làn.",
+    "Thanh toán vẫn ở <b>chế độ thử nghiệm của Stripe</b>, chưa nhận tiền thật.",
+    "Cơ sở dữ liệu MongoDB gói miễn phí <b>không có bản sao lưu</b>; phần sao lưu mới chỉ áp dụng cho DynamoDB và S3."
+  ],
+
+  "camKet": [
+    "Chuẩn bị buổi bảo vệ: trình bày bằng poster, demo trực tiếp trên zelostech.site.",
+    "Duyệt bản phát hành sao lưu lên production và kiểm tra lại sau khi chạy.",
+    "Giữ hệ thống production hoạt động đến hết buổi bảo vệ."
+  ]
+}
