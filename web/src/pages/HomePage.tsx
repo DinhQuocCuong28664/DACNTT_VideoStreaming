@@ -8,7 +8,6 @@ import VideoCard, { LoadMoreFooter, SkeletonCard } from '../components/Video/Vid
 import Avatar from '../components/Common/Avatar';
 import VideoCardMenu from '../components/Video/VideoCardMenu';
 import { useInfiniteList } from '../hooks/useInfiniteList';
-import { formatViews } from '../lib/format';
 import './HomePage.css';
 
 const isCategory = (v: string | null): v is Category => (CATEGORIES as readonly string[]).includes(v ?? '');
@@ -132,7 +131,7 @@ function SearchChannels({ channels }: { channels: Channel[] }) {
           </div>
           <div className="video-card-details">
             <h3 className="video-card-title">{c.displayName}</h3>
-            <p className="video-card-meta">@{c.handle} · {t('channel.subscribers', { count: c.subscribers, value: formatViews(c.subscribers) })}</p>
+            <p className="video-card-meta">@{c.handle} · {t('subscription.subscribersCount', { count: c.subscribers })}</p>
             {c.description && <p className="video-card-description">{c.description}</p>}
           </div>
         </Link>
